@@ -1,0 +1,43 @@
+name: Settlement agent task
+description: Propose a bounded change for coordinator allocation.
+title: "[Settlement] "
+labels: ["agent-task", "campaign:settlement", "blocked"]
+body:
+  - type: markdown
+    attributes:
+      value: "Link tracker #1. Wait for a coordinator lease and released dependencies before starting."
+  - type: textarea
+    id: outcome
+    attributes:
+      label: Purpose and observable outcome
+      description: Explain what a player, researcher or maintainer can verify.
+    validations:
+      required: true
+  - type: textarea
+    id: scope
+    attributes:
+      label: Current source paths, permitted edits and exclusions
+      description: Identify shared contracts, risks to existing behavior and any protected paths.
+    validations:
+      required: true
+  - type: textarea
+    id: dependencies
+    attributes:
+      label: Dependencies and coordination
+      description: Link prerequisites, waiting decisions and overlapping files. The coordinator records the lease separately.
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Deliverables and measurable acceptance criteria
+      description: Include a negative case, controls and conditions for insufficient evidence.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Commands and evidence
+      description: List focused tests, full verification, longer trials and expected artifacts or observations. Exclude credentials.
+    validations:
+      required: true

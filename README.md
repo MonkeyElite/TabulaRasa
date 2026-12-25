@@ -1,7 +1,7 @@
 # TabulaRasa
 
 [![CI](https://github.com/MonkeyElite/TabulaRasa/actions/workflows/ci.yml/badge.svg)](https://github.com/MonkeyElite/TabulaRasa/actions/workflows/ci.yml)
-[Coverage reports](https://github.com/MonkeyElite/TabulaRasa/actions/workflows/ci.yml) · [Settlement campaign](https://github.com/MonkeyElite/TabulaRasa/issues/1)
+[Agent handbook](docs/agents/README.md) · [Coverage reports](https://github.com/MonkeyElite/TabulaRasa/actions/workflows/ci.yml) · [Settlement campaign](https://github.com/MonkeyElite/TabulaRasa/issues/1)
 
 TabulaRasa is a modular life-simulation project built around a .NET simulation engine and a Next.js web interface. Agents move through a grid-based world, react to needs, plan routes, execute actions, and expose state through an API and editable web UI.
 
