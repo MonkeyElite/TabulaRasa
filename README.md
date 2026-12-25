@@ -1,7 +1,7 @@
 # TabulaRasa
 
 [![CI](https://github.com/MonkeyElite/TabulaRasa/actions/workflows/ci.yml/badge.svg)](https://github.com/MonkeyElite/TabulaRasa/actions/workflows/ci.yml)
-![Coverage](.github/badges/coverage.svg)
+[Agent handbook](docs/agents/README.md) · [Coverage reports](https://github.com/MonkeyElite/TabulaRasa/actions/workflows/ci.yml) · [Settlement campaign](https://github.com/MonkeyElite/TabulaRasa/issues/1)
 
 TabulaRasa is a modular life-simulation project built around a .NET simulation engine and a Next.js web interface. Agents move through a grid-based world, react to needs, plan routes, execute actions, and expose state through an API and editable web UI.
 
@@ -93,21 +93,12 @@ Run the same .NET coverage collection used by CI:
 
 ```powershell
 dotnet test .\TabulaRasa\TabulaRasa.sln --configuration Release --collect:"XPlat Code Coverage" --logger "trx" --results-directory .\TestResults
-powershell -ExecutionPolicy Bypass -File .\.github\scripts\summarize-dotnet-coverage.ps1 -CoverageRoot .\TestResults -MinimumLineCoverage 60 -BadgePath .\.github\badges\coverage.svg -SummaryPath .\coverage-summary.md
+powershell -ExecutionPolicy Bypass -File .\.github\scripts\summarize-dotnet-coverage.ps1 -CoverageRoot .\TestResults -MinimumLineCoverage 60 -BadgePath .\TestResults\coverage.svg -SummaryPath .\coverage-summary.md
 ```
 
-## Current Coverage
+## Coverage
 
-The latest local coverage measurements are:
-
-| Area | Metric | Covered | Total | Coverage |
-| --- | --- | ---: | ---: | ---: |
-| .NET | Lines | 9198 | 11508 | 79.93% |
-| .NET | Branches | 2136 | 3260 | 65.52% |
-| Web | Lines | 943 | 2987 | 31.57% |
-| Web | Branches | 177 | 320 | 55.31% |
-
-CI enforces a minimum .NET line coverage threshold of `60%`. The README coverage badge currently reflects the .NET line coverage gate; frontend coverage is generated in CI as a separate Vitest artifact and workflow summary section.
+CI enforces at least `60%` .NET line coverage. Open a run for the .NET and Vitest summaries or download its `test-results` artifact for raw data and the generated badge.
 
 ## Project Layout
 
@@ -124,4 +115,4 @@ CI enforces a minimum .NET line coverage threshold of `60%`. The README coverage
 
 ## CI
 
-GitHub Actions runs on pushes and pull requests targeting `main` and `develop`. The current workflow restores the .NET solution, builds in `Release`, runs xUnit tests with Coverlet coverage, installs frontend dependencies with `npm ci`, runs Vitest with V8 coverage through `npm test`, builds the Next.js app with `npm run build`, uploads test and coverage artifacts, and refreshes the README coverage badge on trusted branch pushes.
+GitHub Actions runs on pushes and pull requests targeting `main` and `develop`. The current workflow restores the .NET solution, builds in `Release`, runs xUnit tests with Coverlet coverage, installs frontend dependencies with `npm ci`, runs Vitest with V8 coverage through `npm test`, builds the Next.js app with `npm run build`, and uploads test and coverage artifacts. CI has read-only repository access.
